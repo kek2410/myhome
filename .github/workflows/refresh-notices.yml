@@ -1,0 +1,43 @@
+name: Refresh Applyhome notices
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-notices.yml'
+      - 'scripts/update-notices.mjs'
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch and geocode notices
+        run: node scripts/update-notices.mjs
+        env:
+          APPLYHOME_SERVICE_KEY: ${{ secrets.APPLYHOME_SERVICE_KEY }}
+      - name: Commit refreshed snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/notices.json
+          if git diff --cached --quiet; then
+            echo "No notice changes to commit."
+            exit 0
+          fi
+          git commit -m "Refresh Applyhome notice data"
+          git push
+
