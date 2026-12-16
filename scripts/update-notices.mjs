@@ -1,7 +1,11 @@
 import {mkdir, writeFile} from 'node:fs/promises';
 
-const apiKey = process.env.APPLYHOME_SERVICE_KEY;
-if (!apiKey) throw new Error('Missing APPLYHOME_SERVICE_KEY repository secret.');
+const configuredApiKey = process.env.APPLYHOME_SERVICE_KEY?.trim();
+if (!configuredApiKey) throw new Error('Missing APPLYHOME_SERVICE_KEY repository secret.');
+// Accept either the decoded key or the URL-encoded key copied from data.go.kr.
+let apiKey = configuredApiKey;
+try { apiKey = decodeURIComponent(configuredApiKey.replace(/\+/g, '%2B')); }
+catch { /* Keep the original value if it is not valid URL-encoded text. */ }
 
 const apiEndpoint = 'https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancDetail';
 const dataPath = 'data/notices.json';
@@ -44,7 +48,12 @@ async function getRegionNotices(regionName) {
   url.searchParams.set('cond[SUBSCRPT_AREA_CODE_NM::EQ]', regionName);
 
   const response = await fetch(url, {headers: {'User-Agent': userAgent}});
-  if (!response.ok) throw new Error(`Applyhome API returned HTTP ${response.status} for ${regionName}.`);
+  if (!response.ok) {
+    const message = response.status === 401 || response.status === 403
+      ? ' Check that APPLYHOME_SERVICE_KEY is the approved general service key (decoding or encoding form).'
+      : '';
+    throw new Error(`Applyhome API returned HTTP ${response.status} for ${regionName}.${message}`);
+  }
   const payload = await response.json();
   if (!Array.isArray(payload.data)) {
     const detail = payload.message || payload.errMsg || JSON.stringify(payload).slice(0, 300);
