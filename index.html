@@ -8,6 +8,7 @@
   <style>
     :root{font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;color:#17233a;background:#f6f8fc;font-synthesis:none}
     *{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer}.topbar{height:78px;background:#fff;border-bottom:1px solid #e8edf4;display:flex;align-items:center;justify-content:space-between;padding:0 28px}.brand{font-size:20px;font-weight:800;letter-spacing:-.04em}.subtitle{font-size:12px;color:#758198;margin-top:5px}.location{border:1px solid #e1e7f0;background:#f8faff;border-radius:999px;padding:9px 13px;color:#42516b;font-size:12px;font-weight:700}.layout{height:calc(100vh - 78px);min-height:550px;display:grid;grid-template-columns:390px minmax(0,1fr)}aside{overflow:auto;background:#fff;border-right:1px solid #e8edf4;padding:22px 20px}.eyebrow{font-size:11px;color:#8190a8;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.heading{display:flex;justify-content:space-between;align-items:end;margin-top:5px}.heading h1{font-size:21px;letter-spacing:-.04em;margin:0}.count{color:#77849a;font-size:12px}.notice{margin:15px 0;background:#fff8e9;border:1px solid #f3e1b9;border-radius:10px;padding:11px 12px;color:#795b1e;font-size:12px;line-height:1.55}.tools{display:flex;gap:7px;margin:16px 0}.search{width:100%;padding:10px 12px;border:1px solid #e0e6ef;border-radius:9px;outline:none}.search:focus{border-color:#5b82df}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 16px}.filter{border:1px solid #dfe5ee;background:#fff;border-radius:999px;padding:7px 11px;color:#637089;font-size:12px}.filter.active{background:#1e3766;border-color:#1e3766;color:#fff}.cards{display:grid;gap:10px}.card{border:1px solid #e5eaf1;border-radius:12px;padding:14px;cursor:pointer;transition:.15s}.card:hover{border-color:#9fb5e7;box-shadow:0 5px 18px #1e376610}.cardtop{display:flex;justify-content:space-between;align-items:center}.badge{display:inline-flex;border-radius:5px;padding:4px 7px;background:#edf2ff;color:#395caa;font-size:10px;font-weight:800}.badge.open{background:#e7f7ef;color:#26774d}.badge.soon{background:#fff3df;color:#97651a}.card h2{font-size:15px;margin:10px 0 5px;letter-spacing:-.025em}.details{font-size:12px;color:#738098;line-height:1.8}.distance{font-size:11px;color:#9aa4b4}.empty{padding:25px 8px;color:#78859a;font-size:13px;text-align:center}#map{height:100%;min-height:550px;background:#e8edf4}.mapnote{position:absolute;z-index:500;right:16px;bottom:15px;background:#fff;border:1px solid #e5eaf1;border-radius:8px;padding:9px 11px;color:#78849a;font-size:10px;box-shadow:0 3px 12px #162b5010}.leaflet-popup-content{font:13px/1.7 inherit}.popup-title{font-weight:800;font-size:14px}.popup-sub{color:#65738b}.footer{margin:18px 2px 4px;color:#8994a6;font-size:10px;line-height:1.7}.footer a{color:#526da5}.locate{width:100%;border:1px solid #dfe5ee;background:white;border-radius:9px;padding:9px;color:#4f5f79;font-size:12px}.locate:hover{background:#f7f9fd}
+    .detail-button{margin-top:10px;padding:7px 10px;border:0;border-radius:7px;background:#eef3ff;color:#2b4e96;font-size:11px;font-weight:700}.detail-button:hover{background:#dfe9ff}.notice-dialog{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 32px);border:0;border-radius:16px;padding:0;box-shadow:0 18px 60px #10264b35;color:#17233a}.notice-dialog::backdrop{background:#10203988;backdrop-filter:blur(2px)}.dialog-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:start;background:#fff;padding:20px 22px 14px;border-bottom:1px solid #edf0f5}.dialog-head h2{font-size:19px;line-height:1.35;margin:0;letter-spacing:-.03em}.dialog-close{border:0;background:#f0f3f8;width:30px;height:30px;border-radius:50%;font-size:18px;color:#637089}.dialog-body{padding:16px 22px 22px;overflow:auto}.dialog-status{margin-bottom:12px}.notice-grid{display:grid;grid-template-columns:110px 1fr;gap:10px 12px;font-size:13px;line-height:1.5}.notice-grid dt{color:#8390a3}.notice-grid dd{margin:0;color:#34435c;font-weight:600}.dialog-note{margin:16px 0 0;padding:11px 12px;border-radius:9px;background:#fff8e9;color:#795b1e;font-size:11px;line-height:1.6}.applyhome-link{display:inline-flex;margin-top:16px;padding:10px 13px;border-radius:8px;background:#1e3766;color:white;text-decoration:none;font-size:12px;font-weight:700}.applyhome-link:hover{background:#284a83}.applyhome-link.disabled{background:#e9edf3;color:#8a94a4;pointer-events:none}
     @media(max-width:760px){.topbar{height:68px;padding:0 16px}.brand{font-size:17px}.subtitle{font-size:10px}.location{font-size:10px;padding:7px 9px}.layout{height:auto;min-height:0;display:flex;flex-direction:column}aside{order:2;border:0;padding:18px 15px;max-height:none}#map{order:1;min-height:43vh;height:43vh}.cards{grid-template-columns:1fr 1fr}.mapnote{bottom:auto;top:calc(68px + 43vh - 43px);right:10px}.heading h1{font-size:19px}}
     @media(max-width:460px){.cards{grid-template-columns:1fr}.location{max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
   </style>
@@ -18,19 +19,23 @@
     <aside>
       <div class="eyebrow">NEARBY HOUSING</div>
       <div class="heading"><h1>주변 분양 정보</h1><span class="count" id="count"></span></div>
-      <div class="notice">초기 화면 예시 데이터입니다. 실제 모집공고·접수 일정은 청약홈에서 확인해 주세요.</div>
+      <div class="notice" id="data-notice">공고 데이터가 준비되면 실제 모집공고를 표시합니다. 현재 목록은 화면 예시입니다.</div>
       <div class="tools"><input class="search" id="search" type="search" placeholder="단지명 또는 지역 검색" aria-label="단지명 또는 지역 검색"></div>
       <button class="locate" id="locate">현재 위치로 지도 이동</button>
       <div class="filters" id="filters"><button class="filter active" data-filter="all">전체</button><button class="filter" data-filter="접수중">접수 중</button><button class="filter" data-filter="예정">예정</button><button class="filter" data-filter="공고확인">공고 확인</button></div>
       <section class="cards" id="cards" aria-live="polite"></section>
-      <p class="footer">지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · 청약 자료 출처: <a href="https://www.applyhome.co.kr/" target="_blank" rel="noreferrer">청약홈</a>, <a href="https://www.data.go.kr/data/15098547/openapi.do" target="_blank" rel="noreferrer">공공데이터포털 분양정보 API</a>. 이 프로젝트는 아직 실시간 공고 API에 연결되지 않았습니다.</p>
+      <p class="footer">지도·주소 좌표 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · 청약 자료 출처: <a href="https://www.applyhome.co.kr/" target="_blank" rel="noreferrer">청약홈</a>, <a href="https://www.data.go.kr/data/15098547/openapi.do" target="_blank" rel="noreferrer">한국부동산원 공공데이터 API</a>.</p>
     </aside>
     <div id="map" role="application" aria-label="성내동 주변 청약 정보 지도"></div>
   </main>
+  <dialog class="notice-dialog" id="notice-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><div><div class="dialog-status" id="dialog-status"></div><h2 id="dialog-title"></h2></div><button class="dialog-close" id="dialog-close" aria-label="닫기">×</button></div>
+    <div class="dialog-body"><dl class="notice-grid" id="notice-fields"></dl><p class="dialog-note" id="dialog-note"></p><a class="applyhome-link" id="applyhome-link" target="_blank" rel="noopener noreferrer">청약홈에서 공고 보기 ↗</a></div>
+  </dialog>
   <script src="./map-config.js"></script>
   <script>
-    // Seed locations are illustrative only; replace them with geocoded official notices.
-    const listings = [
+    // The sample list is shown only until the scheduled official data snapshot is available.
+    const sampleListings = [
       {name:'하남 교산지구',lat:37.526,lng:127.202,status:'예정',type:'공공택지',date:'추후 모집공고 확인',distance:'약 8 km'},
       {name:'구리 토평2지구',lat:37.565,lng:127.145,status:'예정',type:'공공택지',date:'추후 모집공고 확인',distance:'약 7 km'},
       {name:'남양주 왕숙지구',lat:37.673,lng:127.19,status:'공고확인',type:'공공택지',date:'공고별 일정 확인',distance:'약 17 km'},
@@ -38,29 +43,50 @@
       {name:'과천 지식정보타운 권역',lat:37.414,lng:126.99,status:'공고확인',type:'택지지구',date:'공고별 일정 확인',distance:'약 17 km'},
       {name:'광주 역세권·태전 권역',lat:37.407,lng:127.257,status:'예정',type:'민간·공공 분양',date:'추후 모집공고 확인',distance:'약 17 km'}
     ];
+    let listings=sampleListings;
     const center=[37.5302,127.1258];
     let showListingOnMap=()=>{};
     let moveMapTo=()=>{};
+    let refreshMapMarkers=()=>{};
     let fallbackLoaded=false;
     let naverAuthFailed=false;
     function initializeNaverMap(){
       const map=new naver.maps.Map('map',{center:new naver.maps.LatLng(...center),zoom:10});
-      new naver.maps.Circle({map,center:new naver.maps.LatLng(...center),radius:15000,strokeColor:'#4d73ca',strokeOpacity:.65,strokeWeight:1,fillColor:'#7897e2',fillOpacity:.06});
-      const markers=listings.map(item=>{
+      new naver.maps.Circle({map,center:new naver.maps.LatLng(...center),radius:65000,strokeColor:'#4d73ca',strokeOpacity:.65,strokeWeight:1,fillColor:'#7897e2',fillOpacity:.06});
+      const markerByIndex=new Map();
+      const rebuildMarkers=()=>{
+        for(const entry of markerByIndex.values())entry.marker.setMap(null);
+        markerByIndex.clear();
+        listings.forEach((item,index)=>{
+          if(!Number.isFinite(item.lat)||!Number.isFinite(item.lng))return;
         const marker=new naver.maps.Marker({position:new naver.maps.LatLng(item.lat,item.lng),map,title:item.name});
-        const info=new naver.maps.InfoWindow({content:`<div style="padding:10px 12px;min-width:170px;line-height:1.6"><strong>${item.name}</strong><br><span style="color:#65738b">${item.type} · ${item.status}<br>${item.date}</span></div>`,borderWidth:0,backgroundColor:'#fff',anchorSize:new naver.maps.Size(12,12)});
+        const info=new naver.maps.InfoWindow({content:`<div style="padding:10px 12px;min-width:170px;line-height:1.6"><strong>${escapeHtml(item.name)}</strong><br><span style="color:#65738b">${escapeHtml(item.type||'청약 공고')} · ${escapeHtml(item.status||'공고')}<br>${escapeHtml(item.applicationPeriod||item.date||'')}</span></div>`,borderWidth:0,backgroundColor:'#fff',anchorSize:new naver.maps.Size(12,12)});
         naver.maps.Event.addListener(marker,'click',()=>info.open(map,marker));
-        return {marker,info,item};
-      });
-      showListingOnMap=index=>{const entry=markers[index];map.setCenter(entry.marker.getPosition());map.setZoom(12);entry.info.open(map,entry.marker)};
+          markerByIndex.set(index,{marker,info,item});
+        });
+      };
+      refreshMapMarkers=rebuildMarkers;
+      rebuildMarkers();
+      showListingOnMap=index=>{const entry=markerByIndex.get(index);if(!entry)return;map.setCenter(entry.marker.getPosition());map.setZoom(12);entry.info.open(map,entry.marker)};
       moveMapTo=(lat,lng)=>{map.setCenter(new naver.maps.LatLng(lat,lng));map.setZoom(12)};
     }
     function initializeOpenStreetMap(){
       const map=L.map('map').setView(center,10);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(map);
-      L.circle(center,{radius:15000,color:'#4d73ca',fillColor:'#7897e2',fillOpacity:.06,weight:1,dashArray:'5 6'}).addTo(map);
-      const markers=listings.map(item=>L.marker([item.lat,item.lng]).addTo(map).bindPopup(`<div class="popup-title">${item.name}</div><div class="popup-sub">${item.type} · ${item.status}<br>${item.date}</div>`));
-      showListingOnMap=index=>{const item=listings[index];map.setView([item.lat,item.lng],12);markers[index].openPopup()};
+      L.circle(center,{radius:65000,color:'#4d73ca',fillColor:'#7897e2',fillOpacity:.06,weight:1,dashArray:'5 6'}).addTo(map);
+      const markerByIndex=new Map();
+      const rebuildMarkers=()=>{
+        for(const marker of markerByIndex.values())marker.remove();
+        markerByIndex.clear();
+        listings.forEach((item,index)=>{
+          if(!Number.isFinite(item.lat)||!Number.isFinite(item.lng))return;
+          const marker=L.marker([item.lat,item.lng]).addTo(map).bindPopup(`<div class="popup-title">${escapeHtml(item.name)}</div><div class="popup-sub">${escapeHtml(item.type||'청약 공고')} · ${escapeHtml(item.status||'공고')}<br>${escapeHtml(item.applicationPeriod||item.date||'')}</div>`);
+          markerByIndex.set(index,marker);
+        });
+      };
+      refreshMapMarkers=rebuildMarkers;
+      rebuildMarkers();
+      showListingOnMap=index=>{const item=listings[index],marker=markerByIndex.get(index);if(!item||!marker)return;map.setView([item.lat,item.lng],12);marker.openPopup()};
       moveMapTo=(lat,lng)=>map.setView([lat,lng],12);
     }
     function loadOpenStreetMap(){
@@ -81,18 +107,48 @@
     }
     const cards=document.querySelector('#cards'), count=document.querySelector('#count');
     let selected='all';
+    function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
     function render(){
       const q=document.querySelector('#search').value.trim().toLowerCase();
-      const rows=listings.map((item,index)=>({...item,index})).filter(x=>(selected==='all'||x.status===selected)&&(!q||`${x.name} ${x.type}`.toLowerCase().includes(q)));
+      const rows=listings.map((item,index)=>({...item,index,name:item.name||item.HOUSE_NM,type:item.type||item.HOUSE_SECD_NM||'청약 공고'})).filter(x=>(selected==='all'||x.status===selected)&&(!q||`${x.name} ${x.type} ${x.address||''}`.toLowerCase().includes(q)));
       count.textContent=`${rows.length}곳`;
-      cards.innerHTML=rows.length?rows.map(x=>`<article class="card" tabindex="0" data-index="${x.index}"><div class="cardtop"><span class="badge ${x.status==='접수중'?'open':x.status==='예정'?'soon':''}">${x.status}</span><span class="distance">${x.distance}</span></div><h2>${x.name}</h2><div class="details">${x.type}<br>${x.date}</div></article>`).join(''):'<div class="empty">조건에 맞는 항목이 없습니다.</div>';
-      cards.querySelectorAll('.card').forEach(card=>{const open=()=>showListingOnMap(Number(card.dataset.index));card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+      cards.innerHTML=rows.length?rows.map(x=>`<article class="card" tabindex="0" data-index="${x.index}"><div class="cardtop"><span class="badge ${x.status==='접수중'?'open':x.status==='예정'?'soon':''}">${escapeHtml(x.status||'공고')}</span><span class="distance">${escapeHtml(x.distance||'')}</span></div><h2>${escapeHtml(x.name)}</h2><div class="details">${escapeHtml(x.address||x.type)}<br>${escapeHtml(x.applicationPeriod||x.date||x.noticeDate||'')}</div><button class="detail-button" type="button" data-detail="${x.index}">공고 정보 보기</button></article>`).join(''):'<div class="empty">조건에 맞는 항목이 없습니다.</div>';
+      cards.querySelectorAll('.card').forEach(card=>{const open=()=>showListingOnMap(Number(card.dataset.index));card.addEventListener('click',e=>{if(!e.target.closest('.detail-button'))open()});card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();open()}})});
+      cards.querySelectorAll('[data-detail]').forEach(button=>button.addEventListener('click',e=>{e.stopPropagation();showNoticeDetail(Number(button.dataset.detail))}));
+    }
+    function showNoticeDetail(index){
+      const item=listings[index], dialog=document.querySelector('#notice-dialog');
+      const fields=[['공급 위치',item.address||item.location||'위치 정보 확인 중'],['공급 유형',item.type||item.HOUSE_SECD_NM],['모집공고일',item.noticeDate||item.RCRIT_PBLANC_DE],['청약 접수',item.applicationPeriod||[item.SUBSCRPT_RCEPT_BGNDE,item.SUBSCRPT_RCEPT_ENDDE].filter(Boolean).join(' ~ ')],['당첨자 발표',item.winnerDate||item.PRZWNER_PRESNATN_DE],['공급 규모',item.units||item.TOT_SUPLY_HSHLDCO],['사업 주체',item.BSNS_MBY_NM],['문의처',item.MDHS_TELNO],['분양가',item.price||item.LTTOT_TOP_AMOUNT]].filter(([,value])=>value);
+      document.querySelector('#dialog-status').innerHTML=`<span class="badge ${item.status==='접수중'?'open':item.status==='예정'?'soon':''}">${escapeHtml(item.status||'공고')}</span>`;
+      document.querySelector('#dialog-title').textContent=item.name||item.HOUSE_NM||'모집공고';
+      const dl=document.querySelector('#notice-fields');dl.replaceChildren();
+      for(const [label,value] of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=String(value);dl.append(dt,dd)}
+      const link=item.noticeUrl||item.applyhomeUrl||(item.houseManageNo&&item.pblancNo?`https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=${encodeURIComponent(item.houseManageNo)}&pblancNo=${encodeURIComponent(item.pblancNo)}`:null);
+      const anchor=document.querySelector('#applyhome-link');anchor.href=link||'https://www.applyhome.co.kr/';anchor.classList.toggle('disabled',!link);
+      document.querySelector('#dialog-note').textContent=link?'공고 요약은 이 창에서 확인하고, 모집공고 원문과 첨부 문서는 청약홈 공식 상세 페이지에서 볼 수 있습니다.':'현재 표시된 지역은 화면 구성용 예시이며 실제 공고번호가 없습니다. 실제 공고 데이터가 갱신되면 공식 상세 링크가 표시됩니다.';
+      dialog.showModal();
+    }
+    async function loadOfficialNotices(){
+      try{
+        const response=await fetch('./data/notices.json',{cache:'no-store'});
+        if(!response.ok)return;
+        const snapshot=await response.json();
+        if(!Array.isArray(snapshot.items)||snapshot.items.length===0)return;
+        listings=snapshot.items;
+        const updated=snapshot.updatedAt?new Date(snapshot.updatedAt).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'}):'';
+        document.querySelector('#data-notice').textContent=`한국부동산원 청약홈 공고 · ${listings.length}건${updated?` · 갱신 ${updated}`:''}`;
+        render();
+        refreshMapMarkers();
+      }catch(error){console.warn('공식 공고 자료를 불러오지 못했습니다.',error)}
     }
     document.querySelector('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');selected=b.dataset.filter;render()});
     document.querySelector('#search').addEventListener('input',render);
+    document.querySelector('#dialog-close').addEventListener('click',()=>document.querySelector('#notice-dialog').close());
+    document.querySelector('#notice-dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
     document.querySelector('#locate').addEventListener('click',()=>{if(!navigator.geolocation){alert('이 브라우저는 위치 기능을 지원하지 않습니다.');return}navigator.geolocation.getCurrentPosition(p=>moveMapTo(p.coords.latitude,p.coords.longitude),()=>alert('위치 권한을 확인해 주세요.'))});
     startMap();
     render();
+    loadOfficialNotices();
   </script>
 </body>
 </html>
