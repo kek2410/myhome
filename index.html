@@ -41,6 +41,8 @@
     const center=[37.5302,127.1258];
     let showListingOnMap=()=>{};
     let moveMapTo=()=>{};
+    let fallbackLoaded=false;
+    let naverAuthFailed=false;
     function initializeNaverMap(){
       const map=new naver.maps.Map('map',{center:new naver.maps.LatLng(...center),zoom:10});
       new naver.maps.Circle({map,center:new naver.maps.LatLng(...center),radius:15000,strokeColor:'#4d73ca',strokeOpacity:.65,strokeWeight:1,fillColor:'#7897e2',fillOpacity:.06});
@@ -62,15 +64,18 @@
       moveMapTo=(lat,lng)=>map.setView([lat,lng],12);
     }
     function loadOpenStreetMap(){
+      if(fallbackLoaded)return;
+      fallbackLoaded=true;
       const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(css);
       const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.onload=initializeOpenStreetMap;document.head.append(script);
     }
     function startMap(){
       const clientId=window.NAVER_MAP_CLIENT_ID?.trim();
       if(!clientId){loadOpenStreetMap();return}
+      window.navermap_authFailure=()=>{naverAuthFailed=true;console.warn('네이버 지도 인증에 실패해 OpenStreetMap으로 전환합니다.');loadOpenStreetMap()};
       const script=document.createElement('script');
       script.src=`https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(clientId)}`;
-      script.onload=initializeNaverMap;
+      script.onload=()=>{if(!naverAuthFailed)initializeNaverMap()};
       script.onerror=()=>{console.warn('네이버 지도 인증을 확인할 수 없어 OpenStreetMap으로 전환합니다.');loadOpenStreetMap()};
       document.head.append(script);
     }
