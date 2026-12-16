@@ -1,3 +1,4 @@
+# Refreshes current Seoul and Gyeonggi housing notices.
 name: Refresh Applyhome notices
 
 on:
