@@ -8,9 +8,11 @@
 
 예상 주소: <https://kek2410.github.io/myhome/>
 
-## 데이터 상태
+## 청약 공고 갱신
 
-현재 지도 표시는 화면 구성용 예시입니다. 실시간 분양 공고 연동은 아직 구현하지 않았습니다. 실제 공고 정보는 [청약홈](https://www.applyhome.co.kr/)과 [한국부동산원 청약홈 분양정보 API](https://www.data.go.kr/data/15098547/openapi.do)를 기준으로 확인해야 합니다.
+실제 공고는 [한국부동산원 청약홈 분양정보 API](https://www.data.go.kr/data/15098547/openapi.do)에서 가져옵니다. GitHub 저장소의 **Settings → Secrets and variables → Actions → New repository secret**에서 이름 `APPLYHOME_SERVICE_KEY`로 공공데이터포털의 일반 인증키(Decoding)를 등록하세요. 인증키는 웹페이지 파일에 저장하지 않습니다.
+
+`.github/workflows/refresh-notices.yml`이 `main` 병합 때 한 번 실행되고 이후 매일 갱신합니다. 새 공고 주소의 지도 위치와 거리는 시·군·구 중심 좌표 기준으로 계산한 대략값이며, 상세 주소와 공식 공고 링크를 함께 표시합니다. `index.html`은 공고 요약을 페이지 안에 보여주고, 청약홈 버튼으로 공식 상세 페이지를 엽니다.
 
 ## 네이버 지도 설정
 
