@@ -9,8 +9,7 @@ catch { /* Keep the original value if it is not valid URL-encoded text. */ }
 
 const apiEndpoint = 'https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancDetail';
 const dataPath = 'data/notices.json';
-const regionNames = ['서울', '경기', '인천'];
-const maxDistanceKm = 65;
+const regionNames = ['서울', '경기'];
 const center = {lat: 37.5302, lng: 127.1258};
 const userAgent = 'MyHomeHousingMap/1.0 (https://github.com/kek2410/myhome)';
 const today = new Date();
@@ -65,7 +64,10 @@ async function getRegionNotices(regionName) {
 function regionalCenter(address) {
   const text = String(address ?? '');
   const match = cityCenters.find(([name]) => text.includes(name));
-  return match ? {lat: match[1], lng: match[2]} : null;
+  if (match) return {lat: match[1], lng: match[2]};
+  if (text.startsWith('서울특별시')) return {lat: 37.5665, lng: 126.978};
+  if (text.startsWith('경기도')) return {lat: 37.4138, lng: 127.5183};
+  return null;
 }
 
 function applyhomeUrl(item) {
@@ -122,17 +124,19 @@ const uniqueRows = [...new Map(allRows
 const notices = [];
 let skippedAddresses = 0;
 for (const item of uniqueRows) {
-  const point = regionalCenter(item.HSSPLY_ADRES);
+  const address = String(item.HSSPLY_ADRES ?? '');
+  if (!address.startsWith('서울특별시') && !address.startsWith('경기도')) continue;
+  const point = regionalCenter(address);
   if (!point) { skippedAddresses++; continue; }
   const distanceKm = haversineKm(center, point);
-  if (distanceKm <= maxDistanceKm) notices.push(toNotice(item, point, distanceKm));
+  notices.push(toNotice(item, point, distanceKm));
 }
 
 if (notices.length === 0) {
-  throw new Error('No recent Seoul/Gyeonggi/Incheon notices were geocoded within 65 km of Seongnae-dong; keeping the previous snapshot.');
+  throw new Error('No recent Seoul/Gyeonggi notices were geocoded; keeping the previous snapshot.');
 }
 
 notices.sort((a, b) => haversineKm(center, a) - haversineKm(center, b) || b.noticeDate.localeCompare(a.noticeDate));
-await writeFile(dataPath, `${JSON.stringify({updatedAt: new Date().toISOString(), radiusKm: maxDistanceKm, items: notices}, null, 2)}\n`, 'utf8');
-console.log(`Saved ${notices.length} notices within ${maxDistanceKm} km; skipped ${skippedAddresses} unsupported addresses.`);
+await writeFile(dataPath, `${JSON.stringify({updatedAt: new Date().toISOString(), region: '서울·경기', items: notices}, null, 2)}\n`, 'utf8');
+console.log(`Saved ${notices.length} Seoul/Gyeonggi notices; skipped ${skippedAddresses} unsupported addresses.`);
 
