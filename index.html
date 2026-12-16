@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>우리 동네 청약 지도</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root{font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;color:#17233a;background:#f6f8fc;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer}.topbar{height:78px;background:#fff;border-bottom:1px solid #e8edf4;display:flex;align-items:center;justify-content:space-between;padding:0 28px}.brand{font-size:20px;font-weight:800;letter-spacing:-.04em}.subtitle{font-size:12px;color:#758198;margin-top:5px}.location{border:1px solid #e1e7f0;background:#f8faff;border-radius:999px;padding:9px 13px;color:#42516b;font-size:12px;font-weight:700}.layout{height:calc(100vh - 78px);min-height:550px;display:grid;grid-template-columns:390px minmax(0,1fr)}aside{overflow:auto;background:#fff;border-right:1px solid #e8edf4;padding:22px 20px}.eyebrow{font-size:11px;color:#8190a8;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.heading{display:flex;justify-content:space-between;align-items:end;margin-top:5px}.heading h1{font-size:21px;letter-spacing:-.04em;margin:0}.count{color:#77849a;font-size:12px}.notice{margin:15px 0;background:#fff8e9;border:1px solid #f3e1b9;border-radius:10px;padding:11px 12px;color:#795b1e;font-size:12px;line-height:1.55}.tools{display:flex;gap:7px;margin:16px 0}.search{width:100%;padding:10px 12px;border:1px solid #e0e6ef;border-radius:9px;outline:none}.search:focus{border-color:#5b82df}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 16px}.filter{border:1px solid #dfe5ee;background:#fff;border-radius:999px;padding:7px 11px;color:#637089;font-size:12px}.filter.active{background:#1e3766;border-color:#1e3766;color:#fff}.cards{display:grid;gap:10px}.card{border:1px solid #e5eaf1;border-radius:12px;padding:14px;cursor:pointer;transition:.15s}.card:hover{border-color:#9fb5e7;box-shadow:0 5px 18px #1e376610}.cardtop{display:flex;justify-content:space-between;align-items:center}.badge{display:inline-flex;border-radius:5px;padding:4px 7px;background:#edf2ff;color:#395caa;font-size:10px;font-weight:800}.badge.open{background:#e7f7ef;color:#26774d}.badge.soon{background:#fff3df;color:#97651a}.card h2{font-size:15px;margin:10px 0 5px;letter-spacing:-.025em}.details{font-size:12px;color:#738098;line-height:1.8}.distance{font-size:11px;color:#9aa4b4}.empty{padding:25px 8px;color:#78859a;font-size:13px;text-align:center}#map{height:100%;min-height:550px;background:#e8edf4}.mapnote{position:absolute;z-index:500;right:16px;bottom:15px;background:#fff;border:1px solid #e5eaf1;border-radius:8px;padding:9px 11px;color:#78849a;font-size:10px;box-shadow:0 3px 12px #162b5010}.leaflet-popup-content{font:13px/1.7 inherit}.popup-title{font-weight:800;font-size:14px}.popup-sub{color:#65738b}.footer{margin:18px 2px 4px;color:#8994a6;font-size:10px;line-height:1.7}.footer a{color:#526da5}.locate{width:100%;border:1px solid #dfe5ee;background:white;border-radius:9px;padding:9px;color:#4f5f79;font-size:12px}.locate:hover{background:#f7f9fd}
+    @media(max-width:760px){.topbar{height:68px;padding:0 16px}.brand{font-size:17px}.subtitle{font-size:10px}.location{font-size:10px;padding:7px 9px}.layout{height:auto;min-height:0;display:flex;flex-direction:column}aside{order:2;border:0;padding:18px 15px;max-height:none}#map{order:1;min-height:43vh;height:43vh}.cards{grid-template-columns:1fr 1fr}.mapnote{bottom:auto;top:calc(68px + 43vh - 43px);right:10px}.heading h1{font-size:19px}}
+    @media(max-width:460px){.cards{grid-template-columns:1fr}.location{max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div><div class="brand">우리 동네 청약 지도</div><div class="subtitle">내 위치 주변 서울·경기 분양 정보를 한눈에</div></div><div class="location">기준 위치 · 서울 강동구 성내동</div></header>
+  <main class="layout">
+    <aside>
+      <div class="eyebrow">NEARBY HOUSING</div>
+      <div class="heading"><h1>주변 분양 정보</h1><span class="count" id="count"></span></div>
+      <div class="notice">초기 화면 예시 데이터입니다. 실제 모집공고·접수 일정은 청약홈에서 확인해 주세요.</div>
+      <div class="tools"><input class="search" id="search" type="search" placeholder="단지명 또는 지역 검색" aria-label="단지명 또는 지역 검색"></div>
+      <button class="locate" id="locate">현재 위치로 지도 이동</button>
+      <div class="filters" id="filters"><button class="filter active" data-filter="all">전체</button><button class="filter" data-filter="접수중">접수 중</button><button class="filter" data-filter="예정">예정</button><button class="filter" data-filter="공고확인">공고 확인</button></div>
+      <section class="cards" id="cards" aria-live="polite"></section>
+      <p class="footer">지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · 청약 자료 출처: <a href="https://www.applyhome.co.kr/" target="_blank" rel="noreferrer">청약홈</a>, <a href="https://www.data.go.kr/data/15098547/openapi.do" target="_blank" rel="noreferrer">공공데이터포털 분양정보 API</a>. 이 프로젝트는 아직 실시간 공고 API에 연결되지 않았습니다.</p>
+    </aside>
+    <div id="map" role="application" aria-label="성내동 주변 청약 정보 지도"></div>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    // Seed locations are illustrative only; replace them with geocoded official notices.
+    const listings = [
+      {name:'하남 교산지구',lat:37.526,lng:127.202,status:'예정',type:'공공택지',date:'추후 모집공고 확인',distance:'약 8 km'},
+      {name:'구리 토평2지구',lat:37.565,lng:127.145,status:'예정',type:'공공택지',date:'추후 모집공고 확인',distance:'약 7 km'},
+      {name:'남양주 왕숙지구',lat:37.673,lng:127.19,status:'공고확인',type:'공공택지',date:'공고별 일정 확인',distance:'약 17 km'},
+      {name:'성남 복정·금토 권역',lat:37.426,lng:127.105,status:'공고확인',type:'공공택지',date:'공고별 일정 확인',distance:'약 12 km'},
+      {name:'과천 지식정보타운 권역',lat:37.414,lng:126.99,status:'공고확인',type:'택지지구',date:'공고별 일정 확인',distance:'약 17 km'},
+      {name:'광주 역세권·태전 권역',lat:37.407,lng:127.257,status:'예정',type:'민간·공공 분양',date:'추후 모집공고 확인',distance:'약 17 km'}
+    ];
+    const center=[37.5302,127.1258];
+    const map=L.map('map').setView(center,10);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(map);
+    L.circle(center,{radius:15000,color:'#4d73ca',fillColor:'#7897e2',fillOpacity:.06,weight:1,dashArray:'5 6'}).addTo(map);
+    const markers=listings.map(item=>L.marker([item.lat,item.lng]).addTo(map).bindPopup(`<div class="popup-title">${item.name}</div><div class="popup-sub">${item.type} · ${item.status}<br>${item.date}</div>`));
+    const cards=document.querySelector('#cards'), count=document.querySelector('#count');
+    let selected='all';
+    function render(){
+      const q=document.querySelector('#search').value.trim().toLowerCase();
+      const rows=listings.map((item,index)=>({...item,index})).filter(x=>(selected==='all'||x.status===selected)&&(!q||`${x.name} ${x.type}`.toLowerCase().includes(q)));
+      count.textContent=`${rows.length}곳`;
+      cards.innerHTML=rows.length?rows.map(x=>`<article class="card" tabindex="0" data-index="${x.index}"><div class="cardtop"><span class="badge ${x.status==='접수중'?'open':x.status==='예정'?'soon':''}">${x.status}</span><span class="distance">${x.distance}</span></div><h2>${x.name}</h2><div class="details">${x.type}<br>${x.date}</div></article>`).join(''):'<div class="empty">조건에 맞는 항목이 없습니다.</div>';
+      cards.querySelectorAll('.card').forEach(card=>{const open=()=>{const i=Number(card.dataset.index),x=listings[i];map.setView([x.lat,x.lng],12);markers[i].openPopup()};card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+    }
+    document.querySelector('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');selected=b.dataset.filter;render()});
+    document.querySelector('#search').addEventListener('input',render);
+    document.querySelector('#locate').addEventListener('click',()=>{if(!navigator.geolocation){alert('이 브라우저는 위치 기능을 지원하지 않습니다.');return}navigator.geolocation.getCurrentPosition(p=>map.setView([p.coords.latitude,p.coords.longitude],12),()=>alert('위치 권한을 확인해 주세요.'))});
+    render();
+  </script>
+</body>
+</html>
+
