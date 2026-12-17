@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T13:07:37.446Z",
+  "updatedAt": "2026-12-17T10:55:48.260Z",
   "region": "서울·경기",
   "items": [
     {
@@ -304,44 +304,6 @@
       "houseManageNo": "2026000153",
       "pblancNo": "2026000153",
       "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000153&pblancNo=2026000153",
-      "source": "한국부동산원 청약홈"
-    },
-    {
-      "id": "2026000275-2026000275",
-      "name": "장위 푸르지오 마크원",
-      "lat": 37.5665,
-      "lng": 126.978,
-      "status": "공고확인",
-      "type": "APT",
-      "address": "서울특별시 성북구 장위동 68-37 일대",
-      "noticeDate": "2026-06-19",
-      "applicationPeriod": "2026-06-29 ~ 2026-07-02",
-      "winnerDate": "2026-07-08",
-      "units": 1032,
-      "price": "",
-      "distance": "시·군·구 중심 약 14 km",
-      "houseManageNo": "2026000275",
-      "pblancNo": "2026000275",
-      "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000275&pblancNo=2026000275",
-      "source": "한국부동산원 청약홈"
-    },
-    {
-      "id": "2026000241-2026000241",
-      "name": "드파인 아르티아",
-      "lat": 37.5665,
-      "lng": 126.978,
-      "status": "공고확인",
-      "type": "APT",
-      "address": "서울특별시 동작구 노량진동 312-75번지 일대",
-      "noticeDate": "2026-06-19",
-      "applicationPeriod": "2026-06-29 ~ 2026-07-02",
-      "winnerDate": "2026-07-08",
-      "units": 171,
-      "price": "",
-      "distance": "시·군·구 중심 약 14 km",
-      "houseManageNo": "2026000241",
-      "pblancNo": "2026000241",
-      "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000241&pblancNo=2026000241",
       "source": "한국부동산원 청약홈"
     },
     {
