@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:30:03.172Z",
+  "updatedAt": "2026-12-19T09:59:28.310Z",
   "region": "서울·경기",
   "items": [
     {
@@ -463,7 +463,7 @@
       "name": "의정부법조타운지구 S1블록 공공분양주택",
       "lat": 37.7381,
       "lng": 127.0337,
-      "status": "접수중",
+      "status": "공고확인",
       "type": "APT",
       "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
       "noticeDate": "2026-12-04",
@@ -482,7 +482,7 @@
       "name": "의정부법조타운지구 S3블록 공공분양주택",
       "lat": 37.7381,
       "lng": 127.0337,
-      "status": "접수중",
+      "status": "공고확인",
       "type": "APT",
       "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
       "noticeDate": "2026-12-04",
@@ -611,6 +611,25 @@
       "source": "한국부동산원 청약홈"
     },
     {
+      "id": "2026000642-2026000642",
+      "name": "지웰 엘리움 양주 덕계역(2회차)",
+      "lat": 37.7853,
+      "lng": 127.0458,
+      "status": "예정",
+      "type": "APT",
+      "address": "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)",
+      "noticeDate": "2026-12-18",
+      "applicationPeriod": "2026-12-28 ~ 2026-12-30",
+      "winnerDate": "2027-01-06",
+      "units": 240,
+      "price": "",
+      "distance": "시·군·구 중심 약 29 km",
+      "houseManageNo": "2026000642",
+      "pblancNo": "2026000642",
+      "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642",
+      "source": "한국부동산원 청약홈"
+    },
+    {
       "id": "2026000416-2026000416",
       "name": "양주회천지구 A-26블록 공공분양주택",
       "lat": 37.7853,
@@ -703,6 +722,25 @@
       "houseManageNo": "2026000313",
       "pblancNo": "2026000313",
       "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000313&pblancNo=2026000313",
+      "source": "한국부동산원 청약홈"
+    },
+    {
+      "id": "2026000648-2026000648",
+      "name": "수원당수지구 B-3블록 공공분양주택",
+      "lat": 37.2636,
+      "lng": 127.0286,
+      "status": "예정",
+      "type": "APT",
+      "address": "경기도 수원시 권선구 금곡동, 당수동 일원 수원당수 공공주택지구 내 B-3블록",
+      "noticeDate": "2026-12-18",
+      "applicationPeriod": "2026-12-28 ~ 2026-12-30",
+      "winnerDate": "2027-01-14",
+      "units": 394,
+      "price": "",
+      "distance": "시·군·구 중심 약 31 km",
+      "houseManageNo": "2026000648",
+      "pblancNo": "2026000648",
+      "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648",
       "source": "한국부동산원 청약홈"
     },
     {
