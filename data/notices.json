@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T09:59:28.310Z",
+  "updatedAt": "2026-12-20T10:05:05.448Z",
   "region": "서울·경기",
   "items": [
     {
@@ -646,25 +646,6 @@
       "houseManageNo": "2026000416",
       "pblancNo": "2026000416",
       "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000416&pblancNo=2026000416",
-      "source": "한국부동산원 청약홈"
-    },
-    {
-      "id": "2026000278-2026000278",
-      "name": "양주 회천지구 A-8BL 로제비앙 엘가",
-      "lat": 37.7853,
-      "lng": 127.0458,
-      "status": "공고확인",
-      "type": "APT",
-      "address": "경기도 양주시 회정동 양주신도시 회천지구 A8블록",
-      "noticeDate": "2026-06-22",
-      "applicationPeriod": "2026-07-02 ~ 2026-07-06",
-      "winnerDate": "2026-07-10",
-      "units": 361,
-      "price": "",
-      "distance": "시·군·구 중심 약 29 km",
-      "houseManageNo": "2026000278",
-      "pblancNo": "2026000278",
-      "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000278&pblancNo=2026000278",
       "source": "한국부동산원 청약홈"
     },
     {
@@ -1406,25 +1387,6 @@
       "houseManageNo": "2026000291",
       "pblancNo": "2026000291",
       "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000291&pblancNo=2026000291",
-      "source": "한국부동산원 청약홈"
-    },
-    {
-      "id": "2026000281-2026000281",
-      "name": "이천 서희스타힐스 SKY(조합원 취소분)",
-      "lat": 37.2723,
-      "lng": 127.435,
-      "status": "공고확인",
-      "type": "APT",
-      "address": "경기도 이천시 안흥동 279-1번지 일원",
-      "noticeDate": "2026-06-22",
-      "applicationPeriod": "2026-07-02 ~ 2026-07-03",
-      "winnerDate": "2026-07-09",
-      "units": 8,
-      "price": "",
-      "distance": "시·군·구 중심 약 40 km",
-      "houseManageNo": "2026000281",
-      "pblancNo": "2026000281",
-      "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000281&pblancNo=2026000281",
       "source": "한국부동산원 청약홈"
     },
     {
