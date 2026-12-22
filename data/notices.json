@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:44:32.563Z",
+  "updatedAt": "2026-12-22T11:29:25.730Z",
   "region": "서울·경기",
   "items": [
     {
@@ -114,6 +114,25 @@
       "houseManageNo": "2026820008",
       "pblancNo": "2026820008",
       "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820008&pblancNo=2026820008",
+      "source": "한국부동산원 청약홈"
+    },
+    {
+      "id": "2026000613-2026000613",
+      "name": "장안 솔렌시아 아파트",
+      "lat": 37.5665,
+      "lng": 126.978,
+      "status": "예정",
+      "type": "APT",
+      "address": "서울특별시 동대문구 장안동 330.-6,10번지",
+      "noticeDate": "2026-12-21",
+      "applicationPeriod": "2026-12-31 ~ 2027-01-06",
+      "winnerDate": "2027-01-12",
+      "units": 39,
+      "price": "",
+      "distance": "시·군·구 중심 약 14 km",
+      "houseManageNo": "2026000613",
+      "pblancNo": "2026000613",
+      "applyhomeUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000613&pblancNo=2026000613",
       "source": "한국부동산원 청약홈"
     },
     {
@@ -1546,7 +1565,7 @@
       "name": "힐스테이트 고덕엘리스트 A35BL",
       "lat": 36.9921,
       "lng": 127.1129,
-      "status": "예정",
+      "status": "접수중",
       "type": "APT",
       "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구  A35BL)",
       "noticeDate": "2026-12-17",
@@ -1565,7 +1584,7 @@
       "name": "힐스테이트 고덕엘리스트 A34BL",
       "lat": 36.9921,
       "lng": 127.1129,
-      "status": "예정",
+      "status": "접수중",
       "type": "APT",
       "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕구제화계획지구 34BL)",
       "noticeDate": "2026-12-17",
@@ -1584,7 +1603,7 @@
       "name": "힐스테이트 고덕엘리스트 A31BL",
       "lat": 36.9921,
       "lng": 127.1129,
-      "status": "예정",
+      "status": "접수중",
       "type": "APT",
       "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
       "noticeDate": "2026-12-17",
